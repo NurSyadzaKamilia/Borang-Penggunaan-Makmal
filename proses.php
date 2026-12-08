@@ -122,7 +122,7 @@ if ($check->num_rows == 0) {
 
         header("Location: index.php");
         exit();
-
+    }
 // 1. SAVE SESSION
     $_SESSION['permohonan'] = $data;
 
@@ -211,16 +211,5 @@ if ($stmt->execute()) {
 
     die("Database error: " . $stmt->error);
 
-}
-
-
-    } else {
-
-        echo "Validation successful!";
-
-    }
-
-} else {
-    echo "Please submit the form first.";
 }
 ?>

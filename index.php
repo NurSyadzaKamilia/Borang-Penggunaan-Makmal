@@ -144,7 +144,7 @@ function e($value) {
 </div>
  <!-- FORM TITLE -->
 <h3 class="text-center mb-4">
-    <h2>BORANG PERMOHONAN PENGGUNAAN MAKMAL KOMPUTER</h3>
+    <h2>BORANG PERMOHONAN PENGGGUNAAN MAKMAL KOMPUTER</h3>
 
    <!-- SUCCESS MESSAGE -->
     <?php if (isset($_GET['status']) &&
