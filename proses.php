@@ -9,6 +9,13 @@ session_set_cookie_params([
 
 session_start();
 
+// Connect to MySQL
+$conn = new mysqli("localhost", "root", "");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // RECEIVE FORM DATA
@@ -91,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 // 1. SAVE SESSION
     $_SESSION['permohonan'] = $data;
-    
+
 // 2. SAVE COOKIES (2 MINUTES)
 foreach ($data as $key => $value) {
 
