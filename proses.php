@@ -81,6 +81,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: index.php");
         exit();
 
+// 1. SAVE SESSION
+    $_SESSION['permohonan'] = $data;
+    
     } else {
 
         echo "Validation successful!";
