@@ -1,4 +1,12 @@
 <?php
+// SESSION SETTINGS
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
+
 session_start();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -84,6 +92,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 // 1. SAVE SESSION
     $_SESSION['permohonan'] = $data;
     
+// 2. SAVE COOKIES (2 MINUTES)
+foreach ($data as $key => $value) {
+
+    setcookie(
+        'makmal_' . $key,
+        (string)$value,
+        time() + 120,
+        '/'
+    );
+
+}
+
     } else {
 
         echo "Validation successful!";

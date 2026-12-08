@@ -18,6 +18,14 @@ if ($view == "session") {
         $data = $_SESSION['permohonan'];
     }
 }
+
+// COOKIES DATA
+elseif ($view == "cookies") {
+    foreach ($data as $key => $value) {
+        $data[$key] = $COOKIE['makmal' . $key] ?? "";
+    }
+}
+
 ?>
 
 <!DOCTYPE html>
