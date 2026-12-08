@@ -1,22 +1,93 @@
 <?php
+session_start();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $nama = $_POST['nama'] ?? '';
-    $no_kp = $_POST['no_kp'] ?? '';
-    $email = $_POST['email'] ?? '';
-    $matrik = $_POST['matrik'] ?? '';
-    $program = $_POST['program'] ?? '';
-    $makmal = $_POST['makmal'] ?? '';
-    $tarikh = $_POST['tarikh'] ?? '';
-    $masa = $_POST['masa'] ?? '';
-    $tujuan = $_POST['tujuan'] ?? '';
-    $bilangan = $_POST['bilangan'] ?? '';
+    // RECEIVE FORM DATA
+    $data = [
+        "nama" => trim($_POST['nama'] ?? ''),
+        "no_kp" => trim($_POST['no_kp'] ?? ''),
+        "email" => trim($_POST['email'] ?? ''),
+        "matrik" => trim($_POST['matrik'] ?? ''),
+        "program" => trim($_POST['program'] ?? ''),
+        "makmal" => trim($_POST['makmal'] ?? ''),
+        "tarikh" => trim($_POST['tarikh'] ?? ''),
+        "masa" => trim($_POST['masa'] ?? ''),
+        "tujuan" => trim($_POST['tujuan'] ?? ''),
+        "bilangan" => trim($_POST['bilangan'] ?? '')
+    ];
 
-    echo "Form submitted successfully!";
+    // VALIDATION
+    $errors = [];
+
+    if ($data['nama'] == '') {
+        $errors['nama'] = "Sila isi nama penuh.";
+    }
+
+    if ($data['no_kp'] == '') {
+        $errors['no_kp'] = "Sila isi nombor kad pengenalan.";
+    } elseif (!preg_match('/^[0-9]{12}$/', $data['no_kp'])) {
+        $errors['no_kp'] = "Nombor kad pengenalan mestilah 12 digit angka sahaja.";
+    }
+
+    if ($data['email'] == '') {
+        $errors['email'] = "Sila isi alamat e-mel.";
+    } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Sila masukkan e-mel yang lengkap.";
+    }
+
+    if ($data['matrik'] == '') {
+        $errors['matrik'] = "Sila isi nombor matrik.";
+    }
+
+    if ($data['program'] == '') {
+        $errors['program'] = "Sila isi program.";
+    }
+
+    $validLabs = [
+        "Makmal Komputer 1",
+        "Makmal Komputer 2",
+        "Makmal Komputer 3"
+    ];
+
+    if (!in_array($data['makmal'], $validLabs, true)) {
+        $errors['makmal'] = "Sila pilih nama makmal.";
+    }
+
+    $date = DateTime::createFromFormat('!Y-m-d', $data['tarikh']);
+
+    if (!$date || $date->format('Y-m-d') != $data['tarikh']) {
+        $errors['tarikh'] = "Sila pilih tarikh penggunaan.";
+    }
+
+    if (!preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/', $data['masa'])) {
+        $errors['masa'] = "Sila pilih masa penggunaan.";
+    }
+
+    if ($data['tujuan'] == '') {
+        $errors['tujuan'] = "Sila isi tujuan penggunaan.";
+    }
+
+    if (!ctype_digit($data['bilangan']) || (int)$data['bilangan'] < 1) {
+        $errors['bilangan'] = "Sila masukkan bilangan pelajar yang sah.";
+    }
+
+    // IF VALIDATION FAILS
+    if (!empty($errors)) {
+
+        $_SESSION['form_errors'] = $errors;
+        $_SESSION['old_input'] = $data;
+
+        header("Location: index.php");
+        exit();
+
+    } else {
+
+        echo "Validation successful!";
+
+    }
 
 } else {
     echo "Please submit the form first.";
 }
-
 ?>
