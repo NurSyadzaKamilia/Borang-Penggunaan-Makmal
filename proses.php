@@ -16,7 +16,34 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+$conn->query("CREATE DATABASE IF NOT EXISTS makmal_db");
+$conn->select_db("makmal_db");
+
+// CREATE TABLE
+$conn->query("CREATE TABLE IF NOT EXISTS permohonan (
+    id INT PRIMARY KEY,
+    nama VARCHAR(100),
+    no_kp VARCHAR(12),
+    email VARCHAR(100),
+    matrik VARCHAR(30),
+    program VARCHAR(100),
+    makmal VARCHAR(100),
+    tarikh DATE,
+    masa VARCHAR(10),
+    tujuan TEXT,
+    bilangan INT
+)");
+
+// UPDATE OLD TABLE STRUCTURE IF NEEDED
+$check = $conn->query("SHOW COLUMNS FROM permohonan LIKE 'no_kp'");
+if ($check->num_rows == 0) {
+    $conn->query("ALTER TABLE permohonan ADD no_kp VARCHAR(12)");
+}
+
+$check = $conn->query("SHOW COLUMNS FROM permohonan LIKE 'email'");
+if ($check->num_rows == 0) {
+    $conn->query("ALTER TABLE permohonan ADD email VARCHAR(100)");
+}
 
     // RECEIVE FORM DATA
     $data = [
@@ -110,6 +137,82 @@ foreach ($data as $key => $value) {
     );
 
 }
+
+ // 3. CHECK MYSQL RECORD
+$check = $conn->query(
+    "SELECT id FROM permohonan WHERE id = 1"
+);
+
+// UPDATE IF RECORD EXISTS
+if ($check->num_rows > 0) {
+
+    $stmt = $conn->prepare(
+        "UPDATE permohonan SET
+        nama = ?,
+        no_kp = ?,
+        email = ?,
+        matrik = ?,
+        program = ?,
+        makmal = ?,
+        tarikh = ?,
+        masa = ?,
+        tujuan = ?,
+        bilangan = ?
+        WHERE id = 1"
+    );
+
+    $stmt->bind_param(
+        "sssssssssi",
+        $data['nama'],
+        $data['no_kp'],
+        $data['email'],
+        $data['matrik'],
+        $data['program'],
+        $data['makmal'],
+        $data['tarikh'],
+        $data['masa'],
+        $data['tujuan'],
+        $data['bilangan']
+    );
+
+} else {
+
+    // INSERT IF NO RECORD EXISTS
+    $stmt = $conn->prepare(
+        "INSERT INTO permohonan
+        (id, nama, no_kp, email, matrik, program,
+        makmal, tarikh, masa, tujuan, bilangan)
+        VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    );
+
+    $stmt->bind_param(
+        "sssssssssi",
+        $data['nama'],
+        $data['no_kp'],
+        $data['email'],
+        $data['matrik'],
+        $data['program'],
+        $data['makmal'],
+        $data['tarikh'],
+        $data['masa'],
+        $data['tujuan'],
+        $data['bilangan']
+    );
+
+}
+
+// EXECUTE QUERY
+if ($stmt->execute()) {
+
+    header("Location: index.php?status=success");
+    exit();
+
+} else {
+
+    die("Database error: " . $stmt->error);
+
+}
+
 
     } else {
 
