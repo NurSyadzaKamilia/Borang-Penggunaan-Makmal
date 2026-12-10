@@ -163,14 +163,9 @@
 
                 <option value="">-- Pilih Makmal --</option>
 
-                <?php
-                $options = [
-                    "Makmal Komputer 1",
-                    "Makmal Komputer 2",
-                    "Makmal Komputer 3"
-                ];
+            <?php
 
-                foreach ($options as $option) {
+                 foreach ($options as $option) {
                 ?>
 
                     <option value="<?= e($option) ?>"
@@ -182,7 +177,6 @@
                     </option>
 
                 <?php } ?>
-
             </select>
 
             <?php if (isset($errors['makmal'])) { ?>

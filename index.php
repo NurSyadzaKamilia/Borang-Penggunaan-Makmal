@@ -110,6 +110,13 @@ function e($value) {
     );
 }
 
+ $options = [
+             "Makmal Komputer 1",
+             "Makmal Komputer 2",
+             "Makmal Komputer 3"
+            ];
+                
+
 //LOAD VIEW
 require 'borang.view.php';
 ?>
