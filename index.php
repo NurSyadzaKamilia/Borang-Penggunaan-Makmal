@@ -87,8 +87,7 @@ elseif ($view == "mysql") {
             $data[$key] = $row[$key] ?? "";
         }
     }
-}
-
+}        
 
 // ERROR AND OLD INPUT
 $errors = $_SESSION['form_errors'] ?? [];
@@ -100,6 +99,57 @@ unset($_SESSION['old_input']);
 if (!empty($old)) {
     $data = array_merge($data, $old);
 }
+
+//Sediakan pemboleh ubah mesej ralat 
+$error_nama='';
+if (isset($errors['nama'])) { 
+    $error_nama = e($errors['nama']);
+}
+     
+$error_no_kp='';
+if (isset($errors['no_kp'])) { 
+    $error_no_kp = e($errors['no_kp']);
+}       
+
+$error_email='';
+if (isset($errors['email'])) { 
+    $error_email = e($errors['email']);
+}       
+
+$error_matrik='';
+if (isset($errors['matrik'])) { 
+    $error_matrik = e($errors['matrik']);
+}       
+
+$error_program='';
+if (isset($errors['program'])) { 
+    $error_program = e($errors['program']);
+}       
+
+$error_makmal='';
+if (isset($errors['makmal'])) { 
+    $error_makmal = '<div class="text-danger">' . e($errors['makmal']) . '</div>';
+}       
+
+$error_tarikh='';
+if (isset($errors['tarikh'])) { 
+    $error_tarikh = e($errors['tarikh']);
+}       
+
+$error_masa='';
+if (isset($errors['masa'])) { 
+    $error_masa = e($errors['masa']);
+}       
+
+$error_tujuan='';
+if (isset($errors['tujuan'])) { 
+    $error_tujuan = '<div class="text-danger">' . e($errors['tujuan']) . '</div>';
+}       
+
+$error_bilangan='';
+if (isset($errors['bilangan'])) { 
+    $error_bilangan = e($errors['bilangan']);
+}       
 
 // DISPLAY FUNCTION
 function e($value) {
@@ -115,9 +165,25 @@ function e($value) {
              "Makmal Komputer 2",
              "Makmal Komputer 3"
             ];
-                
+
+// Bina senarai <option> siap-siap dalam index.php
+$option_makmal_html = "";
+foreach ($options as $option) {
+    $selected = ($data['makmal'] == $option) ? 'selected' : '';
+    $option_makmal_html .= '<option value="' . e($option) . '" ' . $selected . '>' . e($option) . '</option>';
+}
+
+// Sediakan pemboleh ubah mesej ralat
+$error_makmal = "";
+if (isset($errors['makmal'])) {
+    $error_makmal = '<div class="text-danger">' . e($errors['makmal']) . '</div>';
+}
+
+if (isset($_GET['status']) && $_GET['status'] == 'success') { 
+ $success_message = '<div class="alert alert-success" role="alert">
+    Permohonan telah berjaya dihantar.</div>';
+}
 
 //LOAD VIEW
-require 'borang.view.php';
-?>
-
+require 'borang.view.php'; 
+    ?>

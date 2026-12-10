@@ -39,14 +39,7 @@
     </h3>
 
     <!-- SUCCESS MESSAGE -->
-    <?php if (isset($_GET['status']) &&
-              $_GET['status'] == 'success') { ?>
-
-        <div class="alert alert-success">
-            Permohonan berjaya disimpan.
-        </div>
-
-    <?php } ?>
+        <?= $success_message ?? ''?>
 
     <!-- APPLICATION FORM -->
     <form action="proses.php" method="POST">
@@ -59,16 +52,12 @@
             </label>
 
             <input type="text"
+            id="nama"
             name="nama"
             class="form-control"
             value="<?= e($data['nama']) ?>">
-
-            <?php if (isset($errors['nama'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['nama']) ?>
-                </div>
-            <?php } ?>
-
+            <?=$error_nama?>
+            
         </div>
 
         <!-- IC NUMBER -->
@@ -80,15 +69,11 @@
             </label>
 
             <input type="text"
+            id="no_kp"
             name="no_kp"
             class="form-control"
             value="<?= e($data['no_kp']) ?>">
-
-            <?php if (isset($errors['no_kp'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['no_kp']) ?>
-                </div>
-            <?php } ?>
+            <?=$error_no_kp?>
 
         </div>
 
@@ -100,15 +85,11 @@
             </label>
 
             <input type="text"
+            id="email"
             name="email"
             class="form-control"
             value="<?= e($data['email']) ?>">
-
-            <?php if (isset($errors['email'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['email']) ?>
-                </div>
-            <?php } ?>
+            <?=$error_email?>
 
         </div>
 
@@ -120,15 +101,11 @@
             </label>
 
             <input type="text"
+            id="matrik"
             name="matrik"
             class="form-control"
             value="<?= e($data['matrik']) ?>">
-
-            <?php if (isset($errors['matrik'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['matrik']) ?>
-                </div>
-            <?php } ?>
+            <?=$error_matrik?>
 
         </div>
 
@@ -140,15 +117,11 @@
             </label>
 
             <input type="text"
+            id="program"
             name="program"
             class="form-control"
             value="<?= e($data['program']) ?>">
-
-            <?php if (isset($errors['program'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['program']) ?>
-                </div>
-            <?php } ?>
+            <?=$error_program?>
 
         </div>
 
@@ -162,28 +135,11 @@
             <select name="makmal" class="form-select">
 
                 <option value="">-- Pilih Makmal --</option>
-
-            <?php
-
-                 foreach ($options as $option) {
-                ?>
-
-                    <option value="<?= e($option) ?>"
-                    <?= $data['makmal'] == $option
-                        ? 'selected' : '' ?>>
-
-                        <?= e($option) ?>
-
-                    </option>
-
-                <?php } ?>
+                <?=$option_makmal_html?>
+            
             </select>
 
-            <?php if (isset($errors['makmal'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['makmal']) ?>
-                </div>
-            <?php } ?>
+                    <?= $error_makmal ?>
 
         </div>
 
@@ -196,17 +152,13 @@
             </label>
 
             <input type="date"
+            id="tarikh"
             name="tarikh"
             class="form-control"
             value="<?= e($data['tarikh']) ?>">
+            <?=$error_tarikh?>
 
-            <?php if (isset($errors['tarikh'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['tarikh']) ?>
-                </div>
-            <?php } ?>
-
-        </div>
+         </div>
 
         <!-- TIME -->
         <div class="mb-3">
@@ -217,16 +169,11 @@
             </label>
 
             <input type="time"
+            id="masa"
             name="masa"
             class="form-control"
             value="<?= e($data['masa']) ?>">
-
-            <?php if (isset($errors['masa'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['masa']) ?>
-                </div>
-            <?php } ?>
-
+            <?= $error_masa ?>
         </div>
 
         <!-- PURPOSE -->
@@ -240,13 +187,7 @@
             <textarea name="tujuan"
             class="form-control"
             rows="3"><?= e($data['tujuan']) ?></textarea>
-
-            <?php if (isset($errors['tujuan'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['tujuan']) ?>
-                </div>
-            <?php } ?>
-
+            <?= $error_tujuan ?>
         </div>
 
         <!-- NUMBER OF STUDENTS -->
@@ -258,15 +199,11 @@
             </label>
 
             <input type="number"
+            id="bilangan"
             name="bilangan"
             class="form-control"
             value="<?= e($data['bilangan']) ?>">
-
-            <?php if (isset($errors['bilangan'])) { ?>
-                <div class="text-danger">
-                    <?= e($errors['bilangan']) ?>
-                </div>
-            <?php } ?>
+            <?=$error_bilangan?>
 
         </div>
 
@@ -285,3 +222,4 @@
 
 </body>
 </html>
+
