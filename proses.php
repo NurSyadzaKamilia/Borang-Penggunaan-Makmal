@@ -130,7 +130,7 @@ if ($check->num_rows == 0) {
 foreach ($data as $key => $value) {
 
     setcookie(
-        'makmal_' . $key,
+        'makmal' . $key,
         (string)$value,
         time() + 120,
         '/'
