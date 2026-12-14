@@ -72,7 +72,7 @@ if ($view == "session") {
 // COOKIES DATA
 elseif ($view == "cookies") {
     foreach ($data as $key => $value) {
-        $data[$key] = $COOKIE['makmal' . $key] ?? "";
+        $data[$key] = $_COOKIE['makmal_' . $key] ?? "";
     }
 }
 
